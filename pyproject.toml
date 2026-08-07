@@ -1,0 +1,53 @@
+[tool.poetry]
+name = "payment-service"
+version = "0.1.0"
+description = "Async payment processing microservice"
+authors = ["Maksim.Pavlov <rustorka.matro@gmail.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.12"
+fastapi = "^0.136.0"
+uvicorn = {extras = ["standard"], version = "^0.44.0"}
+pydantic = "^2.13.2"
+pydantic-settings = "^2.13.1"
+sqlalchemy = "^2.0.49"
+asyncpg = "^0.31.0"
+alembic = "^1.18.4"
+faststream = {extras = ["rabbit"], version = "^0.6.7"}
+httpx = "^0.28.1"
+python-dotenv = "^1.2.2"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^9.0.3"
+pytest-asyncio = "^1.3.0"
+httpx = "^0.28.1"
+aiosqlite = "^0.22.1"
+ruff = "^0.15.11"
+pytest-env = "^1.6.0"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "SIM", # flake8-simplify
+]
+ignore = [
+    "B008", # FastAPI Depends() calls in function defaults
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
